@@ -1,0 +1,9 @@
+description: "Level for Swift: power and amplitude levels in decibels against a stated reference."
+topics:
+  - primitives
+  - quantity
+  - physics
+homepage: "https://rule.codes"
+readme:
+  family: E
+layer: atoms
