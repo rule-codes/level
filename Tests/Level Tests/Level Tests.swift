@@ -4,7 +4,6 @@ import Testing
 
 enum `Level Tests` {}
 
-/// A reference kind for the tests: a pressure-like amplitude, in its own unit.
 enum Probe: Quantity.Kind {
     static var dimension: Quantity.Dimension { Quantity.Dimension(length: -1, mass: 1, time: -2) }
 }
