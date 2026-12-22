@@ -1,12 +1,34 @@
 # level
 
-Use this package when a value is a level in decibels: a power level or an amplitude level, each against its reference. `Level` is a namespace; start from `Level.Power` or `Level.Amplitude`, kinds of quantity of quantity, and make an amount with `amount(_:)` in decibels, from a ratio with `ratio(_:)`, or from two amounts of one kind with `of(_:against:)`. An amount is a `Level.Power.Value<Scalar>` or `Level.Amplitude.Value<Scalar>`, a `Tagged` of its kind. The conversions need a scalar that conforms to `Exponential.Protocol` (exponential). This package conforms no type; import numeric, which conforms `Double`, `Float` and `Float16`.
+Use this package when a value is a level in decibels: a power level or an amplitude level, each against its reference.
 
-## Laws
+Class: atom.
 
-- An amount of either kind is stored in decibels and is laid out exactly as its scalar. Its dimension is one.
-- `Level.Power` is 10 log₁₀ of a ratio of quantities that go as a power (power, intensity, energy); `Level.Amplitude` is 20 log₁₀ of a ratio of quantities whose square goes as a power (pressure, velocity, a gain applied to a signal).
-- The two are distinct kinds and never add or compare with each other: the same ratio is twice as many decibels of amplitude as of power. Neither converts to the other.
-- A level carries no reference of its own. The reference is named at each conversion: `of(value, against: reference)` makes a level from two amounts of one kind, and `level.value(against: reference)` is the amount it stands for, `reference` × its `ratio`.
-- `ratio` is 10^(L / 10) for a power level and 10^(L / 20) for an amplitude level, the inverse of `ratio(_:)` to within rounding; 0 dB is a ratio of exactly one, and a ratio that is a power of ten gives a whole number of decibels exactly where the scalar's `log10` is exact.
-- Amounts of one kind add, scale and compare as quantity gives every kind. Adding two levels multiplies their ratios.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/level", branch: "main")`
+- `.product(name: "Level", package: "level")`
+
+## Products
+
+- `Level` (library)
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### Level
+
+- `Level` (enum)
+- `Level.Amplitude` (enum)
+- `Level.Amplitude.Value` (typealias)
+- `Level.Power` (enum)
+- `Level.Power.Value` (typealias)
