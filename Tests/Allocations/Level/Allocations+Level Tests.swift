@@ -30,10 +30,10 @@
 
         @Test
         func `Tagged.value(against:)`() {
-            Self.record("Tagged::Tagged.value(against:)", expected: 0) {
+            Self.record("Tagged::Tagged.value(against: Tagged<Kind, Underlying>) where Kind: Quantity.Kind, Tag == Level.Amplitude, Underlying: FloatingPoint & Numeric.Transcendental", expected: 0) {
                 Benchmark.consume(Level.Amplitude.amount(6.0).value(against: Level.Power.amount(2.0)))
             }
-            Self.record("Tagged::Tagged.value(against:)", expected: 0) {
+            Self.record("Tagged::Tagged.value(against: Tagged<Kind, Underlying>) where Kind: Quantity.Kind, Tag == Level.Power, Underlying: FloatingPoint & Numeric.Transcendental", expected: 0) {
                 Benchmark.consume(Level.Power.amount(3.0).value(against: Level.Amplitude.amount(2.0)))
             }
         }

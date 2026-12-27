@@ -1,0 +1,30 @@
+[
+  {
+    "place": "Sources/Level/Level.Amplitude.swift ratio arithmetic",
+    "digest": "37437ef43b95de36-c42e3dab5b8ec70e",
+    "claim": "safe",
+    "reason": "The signature of ratio(_:) constrains Scalar to FloatingPoint: 20 is a whole number that each such type holds or rounds, and its product with any logarithm, infinite or no number included, rounds or becomes infinite, but never stops the program.",
+    "writer": 9693
+  },
+  {
+    "place": "Sources/Level/Level.Power.swift ratio arithmetic",
+    "digest": "511f767baff1549f-28c90e167d44510e",
+    "claim": "safe",
+    "reason": "The signature of ratio(_:) constrains Scalar to FloatingPoint: 10 is a whole number that each such type holds or rounds, and its product with any logarithm, infinite or no number included, rounds or becomes infinite, but never stops the program.",
+    "writer": 9693
+  },
+  {
+    "place": "Sources/Level/Tagged where Tag is Level.Amplitude.swift value call",
+    "digest": "a40865f5eb6fb51f-d017506cddbbb9dd",
+    "claim": "safe",
+    "reason": "The extension constrains Underlying to FloatingPoint, so the reference and the ratio multiplied here are floating-point values: their product rounds, becomes infinite or is no number, but never stops the program.",
+    "writer": 9693
+  },
+  {
+    "place": "Sources/Level/Tagged where Tag is Level.Power.swift value call",
+    "digest": "47b946d020d33d60-cee868385089a2bd",
+    "claim": "safe",
+    "reason": "The extension constrains Underlying to FloatingPoint, so the reference and the ratio multiplied here are floating-point values: their product rounds, becomes infinite or is no number, but never stops the program.",
+    "writer": 9693
+  }
+]
